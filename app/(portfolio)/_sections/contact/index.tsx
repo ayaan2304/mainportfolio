@@ -91,6 +91,14 @@ export function Contact() {
         >
           Certifications
         </Link>
+        <Link
+          href="https://drive.google.com/drive/u/0/folders/1DD0czYzGNqTSdi218girFlcJip7H2flB"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={s.link}
+        >
+          Resume
+        </Link>
       </div>
     </section>
   )
