@@ -16,11 +16,11 @@ import { fontsVariable } from '@/lib/styles/fonts'
 import AppData from '@/package.json'
 import '@/lib/styles/css/index.css'
 
-const APP_NAME = 'Sameera Khatoon'
-const APP_DEFAULT_TITLE = 'Sameera Khatoon — Software Engineer'
-const APP_TITLE_TEMPLATE = '%s — Sameera Khatoon'
+const APP_NAME = 'Md Mujtaba Ali'
+const APP_DEFAULT_TITLE = 'Md Mujtaba Ali — AI/ML Engineer'
+const APP_TITLE_TEMPLATE = '%s — Md Mujtaba Ali'
 const APP_DESCRIPTION =
-  'Portfolio of Sameera Khatoon — Software Engineer building distributed systems, microservices, and full-stack applications. NIT Warangal.'
+  'Portfolio of Md Mujtaba Ali — Aspiring AI/ML Engineer building IoT systems, machine learning models, and full-stack applications. Kakatiya Institute of Technology and Science.'
 const APP_BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ?? 'https://localhost:3000'
 
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     },
     description: APP_DESCRIPTION,
   },
-  authors: [{ name: 'Sameera Khatoon', url: 'https://sameera.pro' }],
+  authors: [{ name: 'Md Mujtaba Ali', url: 'https://github.com/ayaan2304' }],
   other: {
     'fb:app_id': process.env.NEXT_PUBLIC_FACEBOOK_APP_ID || '',
   },

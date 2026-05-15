@@ -55,12 +55,12 @@ export function Contact() {
         Have a project in mind or just want to chat? I&apos;d love to hear from
         you.
       </p>
-      <Link href="mailto:hittheresameera@gmail.com" className={s.email}>
-        hittheresameera@gmail.com
+      <Link href="mailto:ayaan72075@gmail.com" className={s.email}>
+        ayaan72075@gmail.com
       </Link>
       <div className={s.links}>
         <Link
-          href="https://github.com/Sameerakhatoon"
+          href="https://github.com/ayaan2304"
           target="_blank"
           rel="noopener noreferrer"
           className={s.link}
@@ -68,31 +68,18 @@ export function Contact() {
           GitHub
         </Link>
         <Link
-          href="https://www.linkedin.com/in/sameera-khatoon/"
+          href="https://www.linkedin.com/in/md-mujtaba-ali/"
           target="_blank"
           rel="noopener noreferrer"
           className={s.link}
         >
           LinkedIn
         </Link>
-        <Link
-          href="https://sameerakhatoon.hashnode.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={s.link}
-        >
-          Blog
+        <Link href="tel:+917207511381" className={s.link}>
+          Phone
         </Link>
         <Link
-          href="https://www.linkedin.com/in/sameera-khatoon/details/certifications/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={s.link}
-        >
-          Certifications
-        </Link>
-        <Link
-          href="https://drive.google.com/drive/u/0/folders/1DD0czYzGNqTSdi218girFlcJip7H2flB"
+          href="https://drive.google.com/file/d/1sVKF3YBlxodLGvW5G0JdI5cr8Og8GQ9o/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
           className={s.link}

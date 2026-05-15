@@ -1,7 +1,7 @@
 /**
  * Auto-response system.
  *
- * If Sameera doesn't reply within AUTO_DELAY_MS after the visitor's first message,
+ * If Mujtaba doesn't reply within AUTO_DELAY_MS after the visitor's first message,
  * the bot sends a friendly response asking for more context and contact info.
  *
  * Tracks per-thread state in memory. Fine for dev + single-server Vercel deploys.
@@ -19,7 +19,7 @@ interface ThreadState {
 const threads = new Map<string, ThreadState>()
 
 const AUTO_MESSAGES = [
-  `Hey! Thanks for reaching out 🐱\n\nSameera's a bit busy right now, but she'll get back to you soon!\n\nIn the meantime, could you share:\n• **What brings you here?** (hiring, collaboration, freelance, just saying hi)\n• **Your email or LinkedIn** so she can follow up\n\nShe usually responds within a few hours!`,
+  `Hey! Thanks for reaching out 🚀\n\nMujtaba's a bit busy right now, but they'll get back to you soon!\n\nIn the meantime, could you share:\n• **What brings you here?** (hiring, collaboration, freelance, just saying hi)\n• **Your email or LinkedIn** so they can follow up\n\nThey usually respond within a few hours!`,
 ]
 
 export function onVisitorMessage(threadId: string) {
@@ -32,7 +32,7 @@ export function onVisitorMessage(threadId: string) {
   }
 }
 
-export function onSameeraReply(threadId: string) {
+export function onVisitorReply(threadId: string) {
   const state = threads.get(threadId)
   if (state) {
     state.autoSent = true

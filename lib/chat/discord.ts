@@ -16,6 +16,16 @@ export interface ChatReply {
   timestamp: string
 }
 
+export interface CreateThreadResult {
+  threadId: string | null
+  reason?: string
+}
+
+export interface PostToThreadResult {
+  ok: boolean
+  reason?: string
+}
+
 const WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL
 const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN
 
@@ -83,8 +93,10 @@ export async function createThread(
   visitorId: string,
   ip: string,
   info: VisitorInfo
-): Promise<string | null> {
-  if (!WEBHOOK_URL) return null
+): Promise<CreateThreadResult> {
+  if (!WEBHOOK_URL) {
+    return { threadId: null, reason: 'Missing DISCORD_WEBHOOK_URL' }
+  }
 
   const threadName = `${visitorId} · ${info.timezone ?? 'Unknown TZ'} · ${new Date().toISOString().slice(0, 10)}`
   const embed = formatVisitorEmbed(visitorId, ip, info)
@@ -100,25 +112,44 @@ export async function createThread(
   })
   if (forumRes.ok) {
     const data = (await forumRes.json()) as { channel_id?: string }
-    if (data.channel_id) return data.channel_id
+    if (data.channel_id) {
+      return { threadId: data.channel_id }
+    }
+  } else {
+    const forumText = await forumRes.text().catch(() => '')
+    console.error('[Discord] forum webhook failed', forumRes.status, forumText)
   }
 
   // Fall back to the text-channel path: post the starter, then start a thread
   // on it via the Bot API. Requires DISCORD_BOT_TOKEN with Manage Threads.
-  if (!BOT_TOKEN) return null
+  if (!BOT_TOKEN) {
+    return { threadId: null, reason: 'Missing DISCORD_BOT_TOKEN' }
+  }
 
   const msgRes = await fetch(`${WEBHOOK_URL}?wait=true`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ embeds: [embed] }),
   })
-  if (!msgRes.ok) return null
+  if (!msgRes.ok) {
+    const msgText = await msgRes.text().catch(() => '')
+    console.error('[Discord] webhook message failed', msgRes.status, msgText)
+    return {
+      threadId: null,
+      reason: `Webhook post failed ${msgRes.status}: ${msgText}`,
+    }
+  }
 
   const msgData = (await msgRes.json()) as {
     id?: string
     channel_id?: string
   }
-  if (!(msgData.id && msgData.channel_id)) return null
+  if (!(msgData.id && msgData.channel_id)) {
+    return {
+      threadId: null,
+      reason: 'Discord webhook response missing id or channel_id',
+    }
+  }
 
   const threadRes = await fetch(
     `https://discord.com/api/v10/channels/${msgData.channel_id}/messages/${msgData.id}/threads`,
@@ -131,18 +162,39 @@ export async function createThread(
       body: JSON.stringify({ name: threadName, auto_archive_duration: 1440 }),
     }
   )
-  if (!threadRes.ok) return null
+  if (!threadRes.ok) {
+    const threadText = await threadRes.text().catch(() => '')
+    console.error(
+      '[Discord] thread creation failed',
+      threadRes.status,
+      threadText
+    )
+    return {
+      threadId: null,
+      reason: `Thread creation failed ${threadRes.status}: ${threadText}`,
+    }
+  }
 
   const threadData = (await threadRes.json()) as { id?: string }
-  return threadData.id ?? null
+  if (!threadData.id) {
+    return {
+      threadId: null,
+      reason: 'Discord thread creation response missing id',
+    }
+  }
+
+  return { threadId: threadData.id }
 }
 
 export async function postToThread(
   threadId: string,
   visitorId: string,
   message: string
-): Promise<boolean> {
-  if (!WEBHOOK_URL) return false
+): Promise<PostToThreadResult> {
+  if (!WEBHOOK_URL) {
+    return { ok: false, reason: 'Missing DISCORD_WEBHOOK_URL' }
+  }
+
   const res = await fetch(`${WEBHOOK_URL}?wait=true&thread_id=${threadId}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -151,12 +203,19 @@ export async function postToThread(
       username: `Visitor (${visitorId})`,
     }),
   })
-  return res.ok
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    console.error('[Discord] postToThread failed', res.status, text)
+    return { ok: false, reason: `Post failed ${res.status}: ${text}` }
+  }
+
+  return { ok: true }
 }
 
 /**
  * Fetch replies in a thread newer than `afterId` (Discord snowflake).
- * Returns both human (Sameera) and bot (auto-response) messages — the visitor
+ * Returns both human (Mujtaba) and bot (auto-response) messages — the visitor
  * should see both. Filters out webhook posts from visitors.
  */
 export async function fetchReplies(
@@ -177,7 +236,7 @@ export async function fetchReplies(
   const data = (await res.json()) as DiscordMessage[]
 
   // Visitor messages are posted via webhook with "Visitor (...)" username.
-  // Everything else is either Sameera (human, not bot) or the auto-response bot.
+  // Everything else is either Mujtaba (human, not bot) or the auto-response bot.
   let hasHumanReply = false
   const messages = data
     .filter((m) => {
@@ -194,7 +253,7 @@ export async function fetchReplies(
 }
 
 /**
- * Preset quick-reply messages Sameera can trigger from Discord.
+ * Preset quick-reply messages Mujtaba can trigger from Discord.
  * These are also available as Discord slash commands if you set up the bot.
  *
  * Usage in Discord: just type the shortcode (e.g., `/greet`) and the bot
@@ -202,14 +261,14 @@ export async function fetchReplies(
  */
 export const PRESET_REPLIES = {
   greet:
-    'Hey there! Thanks for visiting my portfolio! How can I help you today? 😊',
+    'Hey there! Thanks for visiting my portfolio! How can I help you today? 🚀',
   intent:
-    "I'd love to help! Could you tell me a bit more about what you're looking for?\n\n• **Hiring** — full-time or contract opportunities\n• **Collaboration** — open source or project work\n• **Freelance** — a specific project you need built\n• **Just chatting** — always happy to connect!",
+    "I'd love to help! Could you tell me a bit more about what you're looking for?\n\n• **Hiring** — full-time or internship opportunities\n• **Collaboration** — open source or project work\n• **Research** — AI/ML or IoT-related projects\n• **Just chatting** — always happy to connect!",
   contact:
-    "Here's how you can reach me:\n\n📧 **Email:** hittheresameera@gmail.com\n💼 **LinkedIn:** linkedin.com/in/sameera-khatoon\n🐙 **GitHub:** github.com/Sameerakhatoon\n📝 **Blog:** sameerakhatoon.hashnode.dev\n🌐 **Website:** sameera.pro\n\nFeel free to reach out on any platform!",
+    "Here's how you can reach me:\n\n📧 **Email:** ayaan72075@gmail.com\n💼 **LinkedIn:** linkedin.com/in/md-mujtaba-ali\n🐙 **GitHub:** github.com/ayaan2304\n📞 **Phone:** +91-7207511381\n\nFeel free to reach out on any platform!",
   askContact:
-    "I'd love to follow up properly! Could you share your:\n\n• **Email** or **LinkedIn** profile\n• What you're looking for (hiring, collab, freelance)\n• Any timeline or details\n\nI'll get back to you within 24 hours! 🐱",
+    "I'd love to follow up properly! Could you share your:\n\n• **Email** or **LinkedIn** profile\n• What you're looking for (hiring, collab, research)\n• Any timeline or details\n\nI'll get back to you within 24 hours! 🚀",
   busy: "Thanks for your patience! I'm a bit tied up right now, but I've seen your message and will respond properly soon. In the meantime, feel free to share more details or your contact info!",
   thanks:
-    "Thank you so much for reaching out! It was great chatting with you. Don't hesitate to come back anytime! 🐱✨",
+    "Thank you so much for reaching out! It was great chatting with you. Don't hesitate to come back anytime! 🚀✨",
 } as const

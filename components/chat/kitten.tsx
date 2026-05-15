@@ -182,7 +182,7 @@ export function Kitten({ onClick, unreadCount = 0 }: KittenProps) {
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      aria-label="Open chat with Sameera"
+      aria-label="Open chat with Mujtaba"
       type="button"
     >
       <div
@@ -228,7 +228,7 @@ export function Kitten({ onClick, unreadCount = 0 }: KittenProps) {
       </div>
       {unreadCount > 0 && <span className={s.badge}>{unreadCount}</span>}
       {showTooltip && (
-        <div className={s.tooltip}>Click to chat with Sameera!</div>
+        <div className={s.tooltip}>Click to chat with Mujtaba!</div>
       )}
     </button>
   )

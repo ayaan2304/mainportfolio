@@ -40,12 +40,12 @@ export function Hero() {
     <section ref={sectionRef} className={s.section} id="hero">
       <div className={s.content}>
         <h1 ref={nameRef} className={s.name}>
-          Sameera
+          Md Mujtaba
           <br />
-          Khatoon
+          Ali
         </h1>
         <p ref={roleRef} className={s.role}>
-          Software Engineer
+          AI/ML Engineer
         </p>
       </div>
       <div ref={scrollRef} className={s.scrollIndicator}>

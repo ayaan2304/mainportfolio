@@ -8,26 +8,26 @@ import s from './about.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const SKILLS = [
-  'Java',
-  'Spring Boot',
   'Python',
+  'Java',
+  'JavaScript',
   'C',
-  'TypeScript',
-  'React',
-  'Next.js',
+  'SQL',
+  'ReactJS',
+  'HTML/CSS',
+  'Node.js',
+  'Flask',
+  'Firebase',
   'PostgreSQL',
-  'MongoDB',
-  'Redis',
-  'Apache Kafka',
+  'Arduino',
+  'ESP32',
   'Docker',
-  'Kubernetes',
-  'AWS',
-  'Azure',
+  'Git/GitHub',
   'Linux',
-  'REST APIs',
-  'OAuth2 / JWT',
-  'CI/CD',
-  'AI/ML',
+  'Postman',
+  'Render',
+  'IoT Systems',
+  'Machine Learning',
 ]
 
 export function About() {
@@ -92,15 +92,17 @@ export function About() {
         <div>
           <div className={s.text}>
             <p>
-              I&apos;m a software engineer with a B.Tech from NIT Warangal. I
-              build distributed systems, microservices, and full-stack
-              applications with a focus on reliability, security, and clean
-              architecture.
+              I&apos;m an aspiring AI/ML engineer pursuing a B.Tech in Computer
+              Science and Engineering (AIML) at Kakatiya Institute of Technology
+              and Science. I specialize in building intelligent IoT systems,
+              real-time data pipelines, and full-stack applications that combine
+              machine learning with practical hardware integration.
             </p>
             <p>
-              From certificate lifecycle management across multi-cloud
-              environments to kernel development and compiler engineering — I
-              care about software that works at every layer of the stack.
+              From designing AIoT-based agricultural systems for crop disease
+              prediction to developing React dashboards for real-time sensor
+              visualization — I care about creating end-to-end solutions that
+              solve real-world problems through data-driven decision-making.
             </p>
           </div>
           <div className={s.skills}>

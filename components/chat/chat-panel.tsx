@@ -16,9 +16,9 @@ interface ChatPanelProps {
   onClose: () => void
 }
 
-const THREAD_STORAGE_KEY = 'sk-chat-thread-id'
-const THREAD_TS_KEY = 'sk-chat-thread-ts'
-const VISITOR_STORAGE_KEY = 'sk-chat-visitor-id'
+const THREAD_STORAGE_KEY = 'mu-chat-thread-id'
+const THREAD_TS_KEY = 'mu-chat-thread-ts'
+const VISITOR_STORAGE_KEY = 'mu-chat-visitor-id'
 const THREAD_TTL_MS = 60 * 60 * 1000 // 1 hour
 
 function getOrCreateVisitorId(): string {
@@ -208,14 +208,21 @@ export function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       const data = (await res.json().catch(() => ({}))) as {
         threadId?: string
         error?: string
+        detail?: string
       }
 
       if (!res.ok) {
+        const errorMsg =
+          data.error === 'Chat not configured'
+            ? 'Chat is not configured yet. Please set up Discord integration to enable messaging.'
+            : (data.error ?? "Couldn't send message. Try again!")
+        const detail = data.detail ? ` ${data.detail}` : ''
+
         setMessages((prev) => [
           ...prev,
           {
             id: `error-${Date.now()}`,
-            text: data.error ?? "Couldn't send message. Try again!",
+            text: `${errorMsg}${detail}`,
             isUser: false,
             timestamp: new Date(),
           },
@@ -255,7 +262,7 @@ export function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
       <div className={s.panel} data-lenis-prevent>
         <div className={s.header}>
           <div>
-            <div className={s.headerTitle}>Chat with Sameera</div>
+            <div className={s.headerTitle}>Chat with Mujtaba</div>
             <div className={s.headerSub}>
               {connected ? (
                 <>
@@ -282,7 +289,7 @@ export function ChatPanel({ isOpen, onClose }: ChatPanelProps) {
             <div className={s.empty}>
               <div className={s.emptyIcon}>&#128049;</div>
               <div className={s.emptyText}>
-                Hi! Send Sameera a message — she&apos;ll reply here in real
+                Hi! Send Mujtaba a message — they&apos;ll reply here in real
                 time.
               </div>
             </div>

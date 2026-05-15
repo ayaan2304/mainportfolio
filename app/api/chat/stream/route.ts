@@ -3,12 +3,12 @@
  *
  * Client opens an EventSource to /api/chat/stream?threadId=...
  * Server polls Discord every 1.2s and pushes any new messages as SSE events.
- * Also triggers auto-response if Sameera doesn't reply within 45s.
+ * Also triggers auto-response if Mujtaba doesn't reply within 45s.
  */
 
 import {
   checkAutoResponse,
-  onSameeraReply,
+  onVisitorReply,
   sendAutoResponse,
 } from '@/lib/chat/auto-response'
 import { fetchReplies, isDiscordConfigured } from '@/lib/chat/discord'
@@ -81,7 +81,7 @@ export async function GET(request: Request) {
           )
 
           if (hasHumanReply) {
-            onSameeraReply(threadId)
+            onVisitorReply(threadId)
           }
 
           if (messages.length > 0) {
@@ -91,7 +91,7 @@ export async function GET(request: Request) {
             }
           }
 
-          // Check if auto-response should fire (45s no reply from Sameera).
+          // Check if auto-response should fire (45s no reply from Mujtaba).
           const autoMsg = checkAutoResponse(threadId, hasHumanReply)
           if (autoMsg) {
             const sent = await sendAutoResponse(threadId, autoMsg)

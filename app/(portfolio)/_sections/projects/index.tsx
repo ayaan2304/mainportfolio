@@ -10,32 +10,25 @@ gsap.registerPlugin(ScrollTrigger)
 
 const PROJECTS = [
   {
-    title: '32-bit OS Kernel',
+    title: 'AIoT-Based Crop Disease Prediction System',
     description:
-      'Designed 7 core low-level components including memory paging, interrupt handling, disk and serial I/O drivers, Virtual File System, FAT16 driver, ELF loader, and a bootloader with a user-space shell.',
-    tags: ['x86', 'C', 'QEMU', 'Linux'],
-    href: 'https://github.com/Sameerakhatoon/kernel',
+      'Designed an end-to-end AIoT system integrating ESP32 microcontroller, Firebase real-time database, and Flask ML backend for automated crop disease detection with 90% accuracy. Developed a React dashboard for live sensor data visualization and instant disease predictions, reducing manual diagnosis time by 60%.',
+    tags: ['ESP32', 'Firebase', 'Flask', 'React', 'Python', 'IoT'],
+    href: 'https://github.com/ayaan2304',
   },
   {
-    title: 'C Compiler',
+    title: 'Real-Time Sensor Data Dashboard',
     description:
-      'Created a C99-compliant compiler (~95%) with a custom lexer, parser, AST, type system, symbol resolver, and x86 code generator supporting control flow, functions, structs/unions, and a full C preprocessor.',
-    tags: ['x86', 'C', 'Linux', 'GCC'],
-    href: 'https://github.com/Sameerakhatoon/compiler',
+      'Built a responsive React dashboard enabling farmers and agricultural professionals to visualize real-time sensor data from distributed IoT devices. Features live metrics, predictive analytics integration, and mobile-optimized interface improving decision-making efficiency.',
+    tags: ['ReactJS', 'JavaScript', 'Firebase', 'CSS', 'Responsive Design'],
+    href: 'https://github.com/ayaan2304',
   },
   {
-    title: 'TCP/IP Stack',
+    title: 'PACE in Classrooms (NASA Space Apps)',
     description:
-      'Implemented Layer 2/3 networking with ARP, switching, VLAN, routing (SPF/ECMP), IP-in-IP encapsulation, notification chains, and a CLI interface for configuration and monitoring.',
-    tags: ['C', 'Networking', 'Multi-threading', 'Linux'],
-    href: 'https://github.com/Sameerakhatoon/TCP-IP-Stack',
-  },
-  {
-    title: 'Memory Leak Detector',
-    description:
-      'Built a memory leak detection tool that tracks dynamic allocations and identifies unreachable objects by analyzing object graphs, reporting 100% of leaks with detailed metadata.',
-    tags: ['C', 'Data Structures', 'Linux', 'GCC'],
-    href: 'https://github.com/Sameerakhatoon/Memory-Leak-Detector-MLD-for-C-Programs',
+      'Created an interactive educational platform transforming NASA PACE satellite data into structured, accessible content for students and educators. Built using open NASA datasets and modern React components to make complex Earth science data understandable and engaging.',
+    tags: ['ReactJS', 'NASA APIs', 'Education', 'Data Visualization'],
+    href: 'https://github.com/ayaan2304',
   },
 ]
 

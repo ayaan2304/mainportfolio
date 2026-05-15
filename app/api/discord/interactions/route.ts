@@ -124,7 +124,7 @@ export async function POST(request: Request) {
     })
   }
 
-  // Confirm to Sameera with an ephemeral response (only she sees this).
+  // Confirm to Mujtaba with an ephemeral response (only they see this).
   return NextResponse.json({
     type: CHANNEL_MESSAGE,
     data: {

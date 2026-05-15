@@ -57,28 +57,44 @@ export async function POST(request: Request) {
     let currentThreadId = body.threadId
 
     if (!currentThreadId) {
-      currentThreadId = (await createThread(visitorId, ip, info)) ?? undefined
+      const threadResult = await createThread(visitorId, ip, info)
+      currentThreadId = threadResult.threadId ?? undefined
       if (!currentThreadId) {
         return NextResponse.json(
-          { error: 'Failed to create thread' },
+          {
+            error: 'Failed to create thread',
+            detail: threadResult.reason ?? 'Unknown Discord error',
+          },
           { status: 502 }
         )
       }
     }
 
-    let ok = await postToThread(currentThreadId, visitorId, result.cleaned)
+    let postResult = await postToThread(
+      currentThreadId,
+      visitorId,
+      result.cleaned
+    )
 
     // If the thread was deleted/expired, create a fresh one and retry.
-    if (!ok && body.threadId) {
-      currentThreadId = (await createThread(visitorId, ip, info)) ?? undefined
+    if (!postResult.ok && body.threadId) {
+      const threadResult = await createThread(visitorId, ip, info)
+      currentThreadId = threadResult.threadId ?? undefined
       if (currentThreadId) {
-        ok = await postToThread(currentThreadId, visitorId, result.cleaned)
+        postResult = await postToThread(
+          currentThreadId,
+          visitorId,
+          result.cleaned
+        )
       }
     }
 
-    if (!ok) {
+    if (!postResult.ok) {
       return NextResponse.json(
-        { error: 'Failed to send message' },
+        {
+          error: 'Failed to send message',
+          detail: postResult.reason ?? 'Unknown Discord error',
+        },
         { status: 502 }
       )
     }

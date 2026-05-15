@@ -9,32 +9,25 @@ gsap.registerPlugin(ScrollTrigger)
 
 const EXPERIENCE = [
   {
-    period: 'Aug 2025 — Present',
-    company: 'Seaionl Inc',
-    role: 'Software Engineer',
+    period: 'Jun 2025 — Jul 2025',
+    company: 'National Institute of Technology, Warangal',
+    role: 'Summer Intern (AIoT & Machine Learning)',
     description:
-      'Developing CertPing, a distributed SaaS platform for PKI and certificate lifecycle management. Designing event-driven microservices for automated SSL/TLS lifecycle operations across multi-cloud and on-prem environments.',
+      'Designed an AIoT-based agricultural system integrating ESP32, Firebase, and Flask for real-time crop disease prediction achieving 90% accuracy. Developed a ReactJS dashboard enabling real-time visualization of sensor data, reducing manual diagnosis time by 60%. Deployed a Random Forest model via Flask API for instant disease prediction across the dashboard.',
   },
   {
-    period: 'May 2025 — Jul 2025',
-    company: 'Athena Tech Systems',
-    role: 'Software Engineer Intern',
+    period: 'Dec 2023 — Feb 2024',
+    company: 'Itntrainz (Remote)',
+    role: 'Full Stack Development Intern',
     description:
-      'Engineered a full-stack Java APM tool tracking 50+ JVM KPIs with a JMX/JFR-based sidecar agent and Kafka pipeline. Built secure microservices deployed on AKS with Docker, CI/CD, and real-time dashboards.',
+      'Developed responsive front-end interfaces using ReactJS, HTML, CSS, and JavaScript, improving load speed by 25%. Built and integrated RESTful APIs and implemented Firebase authentication to enhance system security. Collaborated in Agile sprints and contributed through Git/GitHub version control and peer code reviews.',
   },
   {
-    period: 'Jun 2024 — Aug 2024',
-    company: 'NIT Warangal',
-    role: 'AI/ML Intern',
+    period: 'Nov 2024',
+    company: 'NASA Space Apps Hackathon',
+    role: 'Developer — PACE in Classrooms',
     description:
-      'Developed an end-to-end ML solution for predicting expensive CFD simulations, processing 25GB+ of data. Achieved 99.99% accuracy with a Flask backend for real-time prediction serving.',
-  },
-  {
-    period: 'Freelance',
-    company: 'FinOps',
-    role: 'Software Engineer',
-    description:
-      'Built CloudBill, a SaaS billing platform for managed service providers. Developed a distributed system handling license validation, metering ingestion, and automated billing across hundreds of AWS accounts.',
+      'Created a platform to transform NASA PACE satellite data into structured, interactive educational content. Built a ReactJS module improving accessibility for students and educators using open NASA datasets at a national-level hackathon.',
   },
 ]
 

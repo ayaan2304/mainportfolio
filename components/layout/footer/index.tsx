@@ -7,11 +7,11 @@ export function Footer() {
       style={{ zIndex: 'var(--z-content)' }}
     >
       <span className="font-body text-secondary text-xs uppercase tracking-widest opacity-40">
-        &copy; {new Date().getFullYear()} Sameera Khatoon
+        &copy; {new Date().getFullYear()} Md Mujtaba Ali
       </span>
-      <div className="flex gap-6">
+      <div className="flex gap-8">
         <Link
-          href="https://github.com/sameerakhatoon"
+          href="https://github.com/ayaan2304"
           target="_blank"
           rel="noopener noreferrer"
           className="font-body text-secondary text-xs uppercase tracking-widest opacity-40 transition-opacity hover:opacity-100"
@@ -19,7 +19,7 @@ export function Footer() {
           GitHub
         </Link>
         <Link
-          href="https://linkedin.com/in/sameerakhatoon"
+          href="https://www.linkedin.com/in/md-mujtaba-ali/"
           target="_blank"
           rel="noopener noreferrer"
           className="font-body text-secondary text-xs uppercase tracking-widest opacity-40 transition-opacity hover:opacity-100"

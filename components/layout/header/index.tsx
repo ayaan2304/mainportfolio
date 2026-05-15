@@ -43,9 +43,9 @@ export function Header() {
         href="#hero"
         className="font-display text-contrast text-lg tracking-tight"
       >
-        SK
+        MA
       </Link>
-      <nav className="flex items-center gap-10">
+      <nav className="hidden items-center gap-16 sm:flex">
         {NAV_LINKS.map((link) => (
           <Link
             key={link.href}
